@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26142f">
+  <meta name="description" content="A little universe of roses, made just for you.">
+  <title>A Little Something for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="experience">
+    <div class="backdrop-glow" aria-hidden="true"></div>
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="A little something for you">
+        <span class="wordmark-flower" aria-hidden="true">✿</span>
+        <span>petals &amp; promises</span>
+      </a>
+      <span class="edition">A small love story <i></i> made for you</span>
+      <button class="new-year-launch" id="new-year-launch" type="button" aria-haspopup="dialog">
+        <span aria-hidden="true">✧</span>
+        <span id="new-year-launch-label">A little 2027 gift</span>
+      </button>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span> JUST BECAUSE</p>
+      <h1 id="page-title">For the way<br>you make <em>life bloom.</em></h1>
+      <p class="intro-note">A little something to remind you<br>how very loved you are.</p>
+      <div class="countdown-teaser" id="new-year-teaser" aria-label="Countdown to New Year 2027 in Tunis">
+        <p id="countdown-label">UNTIL MIDNIGHT IN TUNIS</p>
+        <div class="countdown-teaser-units" aria-live="off">
+          <span><b data-countdown-unit="days">00</b><i data-countdown-label="days">days</i></span>
+          <span><b data-countdown-unit="hours">00</b><i data-countdown-label="hours">hrs</i></span>
+          <span><b data-countdown-unit="minutes">00</b><i data-countdown-label="minutes">min</i></span>
+          <span><b data-countdown-unit="seconds">00</b><i data-countdown-label="seconds">sec</i></span>
+        </div>
+      </div>
+      <div class="intro-rule"><span>✦</span></div>
+    </section>
+
+    <div class="scene-wrap" id="scene-wrap" aria-label="An interactive bouquet of roses">
+      <canvas id="bouquet-scene" aria-label="Three-dimensional bouquet of red roses. Drag to turn it."></canvas>
+      <div class="scene-caption" aria-hidden="true">
+        <span class="caption-line"></span>
+        <span>made with all my heart</span>
+      </div>
+    </div>
+
+    <div class="instructions" aria-live="polite">
+      <span class="drag-icon" aria-hidden="true"><span></span><span></span></span>
+      <span>Drag to explore <i>·</i> Tap the little tag</span>
+    </div>
+
+    <nav class="scene-controls" aria-label="Bouquet controls">
+      <button class="control-button" id="zoom-out" type="button" aria-label="Zoom out">
+        <span aria-hidden="true">−</span>
+      </button>
+      <button class="control-button" id="reset-view" type="button" aria-label="Reset bouquet view">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 10a7.5 7.5 0 1 1 .7 5.7M4.5 5.5V10h4.4"/></svg>
+      </button>
+      <button class="control-button" id="zoom-in" type="button" aria-label="Zoom in">
+        <span aria-hidden="true">+</span>
+      </button>
+    </nav>
+
+    <button class="tag-hotspot" id="open-letter" type="button" aria-label="Open the love letter">
+      <span aria-hidden="true">Read your little note</span>
+      <span class="tag-hotspot-arrow" aria-hidden="true">↗</span>
+    </button>
+
+    <footer class="footer-note">
+      <span>WITH LOVE, ALWAYS</span>
+      <span class="footer-heart" aria-hidden="true">♥</span>
+    </footer>
+    <p class="midnight-message" id="midnight-message" aria-live="polite"></p>
+    <div class="vignette" aria-hidden="true"></div>
+  </main>
+
+  <div class="letter-overlay" id="letter-overlay" aria-hidden="true">
+    <div class="letter-backdrop" data-close-letter></div>
+    <article class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letter-heading" dir="rtl">
+      <button class="letter-close" type="button" aria-label="Close letter" data-close-letter>×</button>
+      <div class="letter-stamp" aria-hidden="true"><span>♥</span></div>
+      <p class="letter-kicker" lang="ar">رسالة صغيرة من القلب</p>
+      <h2 id="letter-heading" lang="ar">إلى أجمل أقداري</h2>
+      <div class="letter-divider" aria-hidden="true"><span>✦</span></div>
+      <p class="letter-body" id="letter-body" lang="ar"></p>
+      <p class="letter-signoff" lang="ar">أحبكِ، اليوم وكل يوم</p>
+      <span class="letter-flower" aria-hidden="true">❀</span>
+    </article>
+    <div class="heart-layer" id="heart-layer" aria-hidden="true"></div>
+  </div>
+
+  <div class="new-year-overlay" id="new-year-overlay" aria-hidden="true">
+    <div class="new-year-backdrop" data-close-new-year></div>
+    <section class="new-year-card" role="dialog" aria-modal="true" aria-labelledby="new-year-heading">
+      <button class="new-year-close" type="button" aria-label="Close New Year gift" data-close-new-year>×</button>
+      <p class="new-year-kicker" id="new-year-kicker"></p>
+      <h2 id="new-year-heading"></h2>
+      <p class="new-year-intro" id="new-year-intro"></p>
+      <div class="new-year-countdown" id="new-year-countdown" aria-label="Countdown to New Year 2027 in Tunis">
+        <div><b data-countdown-unit="days">00</b><span data-countdown-label="days">days</span></div>
+        <div><b data-countdown-unit="hours">00</b><span data-countdown-label="hours">hours</span></div>
+        <div><b data-countdown-unit="minutes">00</b><span data-countdown-label="minutes">minutes</span></div>
+        <div><b data-countdown-unit="seconds">00</b><span data-countdown-label="seconds">seconds</span></div>
+      </div>
+      <div class="new-year-content">
+        <section class="wishes-panel" aria-labelledby="wishes-heading">
+          <p class="panel-eyebrow" id="wishes-kicker">A YEAR OF POSSIBILITIES</p>
+          <h3 id="wishes-heading"></h3>
+          <p class="wish-current" id="wish-current" aria-live="polite"></p>
+          <div class="wish-controls">
+            <button type="button" id="wish-previous" aria-label="Previous wish">‹</button>
+            <span id="wish-counter" aria-hidden="true">1 / 4</span>
+            <button type="button" id="wish-next" aria-label="Next wish">›</button>
+          </div>
+        </section>
+        <section class="gift-panel" aria-label="A little New Year gift">
+          <p class="panel-eyebrow" id="gift-kicker">SOMETHING FOR YOU</p>
+          <button class="gift-stage" id="gift-envelope" type="button" aria-expanded="false" aria-label="Reveal Iman's New Year letter">
+            <span class="gift-glow" aria-hidden="true"></span>
+            <span class="gift-letter-paper" dir="rtl" lang="ar">
+              <span class="gift-letter-text" id="gift-letter-text"></span>
+            </span>
+            <span class="gift-letter-particles" id="gift-letter-particles" aria-hidden="true"></span>
+            <span class="envelope-shape" aria-hidden="true">
+              <span class="envelope-back"></span>
+              <span class="envelope-left"></span>
+              <span class="envelope-right"></span>
+              <span class="envelope-front"></span>
+              <span class="envelope-flap"></span>
+              <span class="envelope-seal">♥</span>
+            </span>
+            <span class="gift-envelope-label" id="gift-envelope-label"></span>
+          </button>
+        </section>
+      </div>
+      <p class="new-year-greeting" id="new-year-greeting"></p>
+    </section>
+    <div class="new-year-hearts" id="new-year-hearts" aria-hidden="true"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="new-year-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
